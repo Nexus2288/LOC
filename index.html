@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  >
+
+  <meta name="theme-color" content="#111111">
+
+  <title>Love Over Coffee</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+  <!-- ================= HERO ================= -->
+
+  <header class="cafe-hero">
+
+    <div class="hero-cover">
+      <img
+        id="cafeCover"
+        src="hero-image.jpg"
+        alt="Cafe"
+      >
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-actions">
+
+      <button
+        type="button"
+        class="icon-btn hero-icon-btn"
+        id="refreshBtn"
+        aria-label="Refresh menu"
+      >
+        ↻
+      </button>
+
+      <button
+        type="button"
+        class="about-btn"
+        id="aboutBtn"
+      >
+        About Us
+      </button>
+
+    </div>
+
+    <div class="cafe-identity">
+
+      <div class="logo-wrap">
+        <img
+          id="cafeLogo"
+          src="logo.png"
+          alt="Cafe logo"
+          class="cafe-logo"
+        >
+      </div>
+
+      <div class="cafe-name-area">
+
+        <p class="welcome-text">
+          STEP INTO
+        </p>
+
+        <h1 id="cafeName">
+          Love Over Coffee
+        </h1>
+
+        <p id="cafeTagline" class="cafe-tagline">
+          Roasted With Purpose. Served With Soul and Flavours Worth Coming Back For.
+        </p>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- ================= MAIN ================= -->
+
+  <main class="main-content">
+
+    <!-- SEARCH -->
+
+    <section class="search-section">
+
+      <div class="search-box">
+
+        <span class="search-icon">⌕</span>
+
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search food, drinks..."
+          autocomplete="off"
+          aria-label="Search menu"
+        >
+
+        <button
+          type="button"
+          id="clearSearchBtn"
+          class="clear-search"
+          hidden
+        >
+          ×
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section class="category-section">
+
+      <div
+        class="category-scroll"
+        id="categoryNav"
+        role="tablist"
+        aria-label="Menu categories"
+      >
+
+        <button
+          type="button"
+          class="category-btn active"
+          data-category="All Items"
+          role="tab"
+          aria-selected="true"
+        >
+          All Items
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- MENU -->
+
+    <section class="menu-section">
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="eyebrow">
+            OUR MENU
+          </span>
+
+          <h2 id="menuHeading">
+            All Items
+          </h2>
+
+        </div>
+
+        <span id="itemCount" class="item-count">
+          0 items
+        </span>
+
+      </div>
+
+
+      <div id="menuLoading" class="menu-loading">
+
+        <div class="loading-spinner"></div>
+
+        <p>
+          Loading menu...
+        </p>
+
+      </div>
+
+
+      <div id="menuEmpty" class="menu-empty" hidden>
+
+        <div class="empty-icon">
+          🔎
+        </div>
+
+        <h3>
+          No items found
+        </h3>
+
+        <p>
+          Try another search or category.
+        </p>
+
+      </div>
+
+
+      <div
+        id="menuGrid"
+        class="menu-grid"
+      ></div>
+
+    </section>
+
+<!-- =========================
+             FOOTER
+        ========================== -->
+        <footer class="footer">
+
+            <div class="footer-logo">
+
+                <img
+                    src="logo.png"
+                    alt="Love Over Coffee Logo">
+
+            </div>
+
+            <p>
+                LOVE OVER COFFEE
+            </p>
+
+            <p>
+                Concept Demo • Not an official menu
+            </p>
+
+            <!-- <span>
+                Refresh • Relax • Repeat
+            </span> -->
+
+            <span>
+                Digital Menu by Nexus
+            </span>
+
+        </footer>
+
+  </main>
+
+  <!-- ================= CART BAR ================= -->
+
+  <div
+    id="cartBar"
+    class="cart-bar"
+    hidden
+  >
+
+    <div class="cart-summary">
+
+      <div class="cart-count-badge">
+        <span id="cartItemCount">0</span>
+      </div>
+
+      <div class="cart-summary-text">
+
+        <strong>
+          Your order
+        </strong>
+
+        <span id="cartSummaryText">
+          0 items
+        </span>
+
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      id="viewCartBtn"
+      class="view-cart-btn"
+    >
+
+      <span>
+        View Cart
+      </span>
+
+      <span id="cartTotal">
+        ₹0
+      </span>
+
+      <span class="arrow">
+        →
+      </span>
+
+    </button>
+
+  </div>
+
+
+  <!-- ================= CART PANEL ================= -->
+
+  <div
+    id="cartOverlay"
+    class="modal-overlay"
+    hidden
+  >
+
+    <div
+      class="cart-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cartTitle"
+    >
+
+      <div class="panel-header">
+
+        <div>
+
+          <span class="eyebrow">
+            YOUR SELECTION
+          </span>
+
+          <h2 id="cartTitle">
+            Your Order
+          </h2>
+
+        </div>
+
+        <button
+          type="button"
+          class="close-btn"
+          id="closeCartBtn"
+          aria-label="Close cart"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <!-- CART ITEMS -->
+
+      <div
+        id="cartItems"
+        class="cart-items"
+      ></div>
+
+
+      <div
+        id="emptyCart"
+        class="empty-cart"
+        hidden
+      >
+
+        <div class="empty-cart-icon">
+          🛒
+        </div>
+
+        <h3>
+          Your cart is empty
+        </h3>
+
+        <p>
+          Add something delicious from the menu.
+        </p>
+
+        <button
+          type="button"
+          id="startOrderingBtn"
+          class="primary-btn"
+        >
+          Browse Menu
+        </button>
+
+      </div>
+
+
+      <!-- TOTALS -->
+
+      <div
+        id="cartTotals"
+        class="cart-totals"
+      >
+
+        <div class="total-row">
+
+          <span>
+            Subtotal
+          </span>
+
+          <strong id="cartSubtotal">
+            ₹0
+          </strong>
+
+        </div>
+
+
+        <div
+          id="couponDiscountRow"
+          class="total-row discount-row"
+          hidden
+        >
+
+          <span>
+            Coupon Discount
+          </span>
+
+          <strong id="cartDiscount">
+            -₹0
+          </strong>
+
+        </div>
+
+
+        <div class="grand-total-row">
+
+          <span>
+            Total
+          </span>
+
+          <strong id="cartFinalTotal">
+            ₹0
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <!-- EDIT ORDER -->
+
+      <button
+        type="button"
+        id="editOrderBtn"
+        class="secondary-btn edit-order-btn"
+      >
+        <span class="edit-icon">✎</span>
+        Edit Order
+      </button>
+
+
+      <!-- CUSTOMER FORM -->
+
+      <div
+        id="customerFormSection"
+        class="customer-section"
+      >
+
+        <div class="form-section-title">
+
+          <span class="eyebrow">
+            ORDER DETAILS
+          </span>
+
+          <h3>
+            Tell us where to send it
+          </h3>
+
+        </div>
+
+
+        <form id="orderForm" novalidate>
+
+          <!-- NAME -->
+
+          <div class="form-group">
+
+            <label for="customerName">
+              Name
+              <span class="required">*</span>
+            </label>
+
+            <input
+              type="text"
+              id="customerName"
+              name="customerName"
+              placeholder="Enter your name"
+              maxlength="80"
+              autocomplete="name"
+              required
+            >
+
+            <small
+              class="field-error"
+              id="customerNameError"
+            ></small>
+
+          </div>
+
+
+          <!-- MOBILE -->
+
+          <div class="form-group">
+
+            <label for="mobileNumber">
+              Mobile Number
+              <span class="required">*</span>
+            </label>
+
+            <input
+              type="tel"
+              id="mobileNumber"
+              name="mobileNumber"
+              placeholder="Enter mobile number"
+              maxlength="15"
+              inputmode="numeric"
+              autocomplete="tel"
+              required
+            >
+
+            <small
+              class="field-error"
+              id="mobileNumberError"
+            ></small>
+
+          </div>  
+
+
+          <!-- TABLE -->
+
+          <div class="form-group">
+
+            <label for="tableNumber">
+              Table Number
+              <span class="optional">
+                Optional
+              </span>
+            </label>
+
+            <input
+              type="text"
+              id="tableNumber"
+              name="tableNumber"
+              placeholder="e.g. 8"
+              maxlength="20"
+              inputmode="numeric"
+            >
+
+          </div>
+
+
+          <!-- SPECIAL REQUEST -->
+
+          <div class="form-group">
+
+            <label for="specialRequest">
+              Special Request
+              <span class="optional">
+                Optional
+              </span>
+            </label>
+
+            <textarea
+              id="specialRequest"
+              name="specialRequest"
+              placeholder="Less spicy, no onion, extra sauce, no mayo, extra cheese, serve cold drink first etc."
+              maxlength="300"
+              rows="3"
+            ></textarea>
+
+            <div class="character-count">
+              <span id="specialRequestCount">0</span>
+              / 300
+            </div>
+
+          </div>
+
+
+          <!-- COUPON -->
+
+          <div class="coupon-section">
+
+            <div class="coupon-heading">
+
+              <div>
+
+                <span class="coupon-label">
+                  HAVE A COUPON?
+                </span>
+
+                <p>
+                  Apply your next-order coupon here.
+                </p>
+
+              </div>
+
+              <span class="coupon-gift">
+                🎁
+              </span>
+
+            </div>
+
+
+            <div class="coupon-input-row">
+
+              <input
+                type="text"
+                id="couponCode"
+                placeholder="Enter coupon code"
+                maxlength="40"
+                autocomplete="off"
+                autocapitalize="characters"
+              >
+
+              <button
+                type="button"
+                id="applyCouponBtn"
+                class="apply-coupon-btn"
+              >
+                Apply
+              </button>
+
+            </div>
+
+
+            <div
+              id="couponMessage"
+              class="coupon-message"
+              aria-live="polite"
+            ></div>
+
+          </div>
+
+
+          <!-- CONFIRM -->
+
+          <button
+            type="submit"
+            id="confirmOrderBtn"
+            class="confirm-order-btn"
+          >
+
+            <span>
+              Confirm Order
+            </span>
+
+            <span
+              id="confirmOrderTotal"
+              class="confirm-total"
+            >
+              ₹0
+            </span>
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= SUCCESS ================= -->
+
+  <div
+    id="successOverlay"
+    class="modal-overlay success-overlay"
+    hidden
+  >
+
+    <div
+      class="success-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="successTitle"
+    >
+
+      <div class="success-icon-wrap">
+
+        <div class="success-icon">
+          ✓
+        </div>
+
+      </div>
+
+
+      <span class="eyebrow success-eyebrow">
+        ORDER CONFIRMED
+      </span>
+
+
+      <h2 id="successTitle">
+        Thank you!
+      </h2>
+
+
+      <p class="success-message">
+        Your order has been received successfully.
+      </p>
+
+
+      <!-- ORDER ID -->
+
+      <div class="order-number-card">
+
+        <span>
+          ORDER NUMBER
+        </span>
+
+        <strong id="successOrderId">
+          —
+        </strong>
+
+      </div>
+
+
+      <!-- NEXT ORDER COUPON -->
+
+      <div class="next-coupon-card">
+
+        <div class="coupon-card-top">
+
+          <span class="coupon-gift-large">
+            🎁
+          </span>
+
+          <div>
+
+            <span class="next-order-label">
+              NEXT ORDER
+            </span>
+
+            <h3>
+              Your reward is ready
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <div class="coupon-code-box">
+
+          <span>
+            COUPON CODE
+          </span>
+
+          <strong id="generatedCoupon">
+            —
+          </strong>
+
+          <button
+            type="button"
+            id="copyCouponBtn"
+            class="copy-coupon-btn"
+          >
+            Copy
+          </button>
+
+        </div>
+
+
+        <div class="coupon-benefit">
+
+          <strong id="generatedDiscount">
+            5% OFF
+          </strong>
+
+          <span id="generatedCouponRange">
+            on your next qualifying order
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <p class="coupon-note">
+        Take Screenshot or Save this coupon and use it on your next order.
+      </p>
+
+
+      <button
+        type="button"
+        id="closeSuccessBtn"
+        class="primary-btn success-close-btn"
+      >
+        Done
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= ABOUT US ================= -->
+
+  <div
+    id="aboutOverlay"
+    class="modal-overlay"
+    hidden
+  >
+
+    <div
+      class="about-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="aboutTitle"
+    >
+
+      <button
+        type="button"
+        class="close-btn about-close-btn"
+        id="closeAboutBtn"
+        aria-label="Close about us"
+      >
+        ×
+      </button>
+
+
+      <div class="about-logo">
+
+        <img
+          src="logo.png"
+          alt="Cafe logo"
+        >
+
+      </div>
+
+
+      <span class="eyebrow">
+        ABOUT US
+      </span>
+
+
+      <h2 id="aboutTitle">
+        Love Over Coffee
+      </h2>
+
+
+      <p id="aboutText">
+        Good food, comfortable moments and flavours
+        worth coming back for.
+      </p>
+
+
+      <div class="about-divider"></div>
+
+
+      <div class="about-info">
+
+        <div class="about-info-item">
+
+          <!-- <span class="about-info-icon">
+            ✦
+          </span> -->
+
+          <span class="about-info-icon google-rating-icon">
+            <i class="fa-brands fa-google"></i>
+              </span>
+
+          <div>
+
+            <strong>
+              Rate our food and service on Google.
+            </strong>
+
+            <!-- <span>
+              Google
+            </span> -->
+
+            <span>
+              <a href="https://restaurant-guru.in/Love-Over-Coffee-Jaipur/reviews/google" target="_blank">Google</a>
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="about-info-item">
+
+          <span class="about-info-icon">
+            <i class="fa-brands fa-instagram"></i>
+              </span>
+
+          <!-- <span class="about-info-icon">
+            ♥
+          </span> -->
+
+          <div>
+
+            <strong>
+              More about us on Instagram
+            </strong>
+
+            <!-- <span>
+              Quality ingredients and good taste.
+            </span> -->
+            <span>
+              <a href="https://www.instagram.com/emberandbean/" target="_blank">Click here</a>
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <button
+        type="button"
+        id="aboutDoneBtn"
+        class="primary-btn"
+      >
+        Close
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= TOAST ================= -->
+
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+    hidden
+  >
+
+    <span
+      id="toastIcon"
+      class="toast-icon"
+    >
+      ✓
+    </span>
+
+    <span id="toastMessage">
+      Done
+    </span>
+
+  </div>
+
+
+  <!-- ================= LOADER ================= -->
+
+  <div
+    id="pageLoader"
+    class="page-loader"
+    hidden
+  >
+
+    <div class="loader-content">
+
+      <div class="loader-logo">
+
+        <img
+          src="logo.png"
+          alt=""
+        >
+
+      </div>
+
+      <div class="loading-spinner"></div>
+
+      <p id="loaderText">
+        Please wait...
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
